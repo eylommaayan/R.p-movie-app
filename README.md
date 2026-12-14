@@ -3,6 +3,13 @@
 אפליקציה שמציגה את הסרטים שמוקרנים עכשיו בבתי הקולנוע, מאפשרת לחפש סרטים ולצפות בפרטים על כל סרט (תקציר, ז׳אנרים, שחקנים וטריילר).
 הנתונים מגיעים מ-[TMDB](https://www.themoviedb.org/).
 
+<img width="1202" height="679" alt="image" src="https://github.com/user-attachments/assets/2e202cfc-4f9f-4ca9-80e8-6a5e66208c0b" />
+
+<img width="1222" height="653" alt="image" src="https://github.com/user-attachments/assets/5d912426-08fe-4f90-bfa8-013047c2451d" />
+
+<img width="1213" height="626" alt="image" src="https://github.com/user-attachments/assets/ed734b68-fd49-49f3-872f-555244e87800" />
+<img width="1203" height="678" alt="image" src="https://github.com/user-attachments/assets/daef5a93-ec44-4c44-97ca-3f195928f1e6" />
+
 ## 🎓 מצב לימוד
 
 זה פרויקט לימודי. כשמצב הלימוד פעיל (הכפתור בפינת המסך), כל רכיב באפליקציה מוקף במסגרת מקווקוות ומקבל כפתור `</>`.
