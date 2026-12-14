@@ -1,20 +1,80 @@
-# 🎬 React Movie App
+# קולנוע עכשיו: אפליקציית סרטים לימודית ב-React
 
-אפליקציית חיפוש סרטים מודרנית שנבנתה עם React ו-Tailwind CSS, המשתמשת ב-OMDb API כדי לשלוף נתוני סרטים בזמן אמת.
+אפליקציה שמציגה את הסרטים שמוקרנים עכשיו בבתי הקולנוע, מאפשרת לחפש סרטים ולצפות בפרטים על כל סרט (תקציר, ז׳אנרים, שחקנים וטריילר).
+הנתונים מגיעים מ-[TMDB](https://www.themoviedb.org/).
 
-## ✨ מאפיינים מרכזיים
-- **חיפוש חי (Live Search):** חיפוש סרטים מהיר עם מנגנון Debounce למניעת קריאות מיותרות לשרת.
-- **עיצוב מודרני ורספונסיבי:** ממשק משתמש נקי ומעוצב באמצעות Tailwind CSS v4, מותאם באופן מלא למכשירים ניידים ומחשבים.
-- **ניהול State:** שימוש ב-React Hooks (`useState`, `useEffect`) לניהול מצב האפליקציה וקריאות API.
+## 🎓 מצב לימוד
+
+זה פרויקט לימודי. כשמצב הלימוד פעיל (הכפתור בפינת המסך), כל רכיב באפליקציה מוקף במסגרת מקווקוות ומקבל כפתור `</>`.
+לחיצה על הכפתור פותחת פאנל עם:
+
+- **שורות הקוד האמיתיות** שאחראיות לרכיב, עם שם הקובץ ומספרי השורות (ובזמן פיתוח גם קישור לפתיחה ישירה ב-VS Code)
+- **הסבר בעברית**, שלב אחר שלב, על מה כל קטע קוד עושה
+- רשימת **מושגים** (useState, props, useEffect...) ומעבר לכל שאר השיעורים
+
+כדאי להתחיל מהכפתור "מאיפה הכל מתחיל?".
+
+### איך זה עובד מאחורי הקלעים
+
+בקוד יש הערות סימון:
+
+```jsx
+{/* @learn:start search-input */}
+<input value={value} onChange={...} />
+{/* @learn:end search-input */}
+```
+
+הקובץ [src/learn/sourceIndex.js](src/learn/sourceIndex.js) טוען את קובצי הקוד כטקסט (`import.meta.glob` עם `?raw`) ושולף את השורות שבין הסימונים.
+ההסברים עצמם כתובים ב-[src/learn/lessons.js](src/learn/lessons.js).
+לכן כשמשנים את הקוד, הפאנל מציג אוטומטית את הגרסה החדשה ואת מספרי השורות המעודכנים.
+
+**הוספת שיעור חדש:**
+1. עוטפים את הקוד בהערות `@learn:start <שם>` ו-`@learn:end <שם>`
+2. מוסיפים שיעור ל-`lessons.js` עם `steps` שמפנים לשם הזה
+3. עוטפים את הרכיב ב-JSX עם `<Explain lesson="<מזהה השיעור>">`
 
 ## 🛠️ טכנולוגיות
-- [React 19](https://react.dev/)
-- [Vite](https://vitejs.dev/) - כלי בנייה מהיר לפיתוח.
-- [Tailwind CSS v4](https://tailwindcss.com/) - מסגרת CSS מבוססת Utility לפיתוח עיצוב מהיר.
-- [OMDb API](https://www.omdbapi.com/) - מסד הנתונים לסרטים.
 
-## 🚀 התקנה והרצה מקומית
+- React 19 (useState, useEffect, Context, Custom Hooks)
+- Vite
+- Tailwind CSS v4
+- TMDB API
 
-1. שכפול המאגר (Clone):
-   ```bash
-   git clone [https://github.com/eylommaayan/react-movie-app.git](https://github.com/eylommaayan/react-movie-app.git)
+## 🚀 התקנה והרצה
+
+```bash
+git clone https://github.com/eylommaayan/react-movie-app.git
+cd react-movie-app
+npm install
+npm run dev
+```
+
+### מפתח API (לא חובה)
+
+בלי מפתח האפליקציה רצה ב**מצב הדגמה** עם סרטים לדוגמה (בדויים).
+כדי לראות את הסרטים שבאמת בקולנוע:
+
+1. נרשמים בחינם ל-[TMDB](https://www.themoviedb.org/signup)
+2. מקבלים מפתח בעמוד [API Settings](https://www.themoviedb.org/settings/api) (השדה "API Key")
+3. מעתיקים את `.env.example` לקובץ חדש בשם `.env` וממלאים:
+   ```
+   VITE_TMDB_API_KEY=המפתח_שלכם
+   ```
+4. מפעילים מחדש את `npm run dev`
+
+## 📁 מבנה הפרויקט
+
+```
+src/
+├── main.jsx              נקודת הכניסה: מחבר את React לדף
+├── App.jsx               הקומפוננטה הראשית: State, משיכת נתונים ומבנה הדף
+├── api/tmdb.js           כל הקריאות לשרת TMDB
+├── hooks/useDebounce.js  Hook שמשהה את החיפוש עד שמפסיקים להקליד
+├── components/           רכיבי התצוגה (כותרת, חיפוש, רשת, כרטיס, חלון פרטים)
+├── data/demoMovies.js    נתונים לדוגמה למצב הדגמה
+└── learn/                מערכת מצב הלימוד (פאנל, הסברים, שליפת קוד)
+```
+
+---
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.
